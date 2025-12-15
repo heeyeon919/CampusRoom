@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="15dp"
+    android:background="?android:attr/selectableItemBackground">
+
+    <LinearLayout
+        android:id="@+id/content_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <FrameLayout
+            android:layout_width="120dp"
+            android:layout_height="90dp">
+            <!-- 방 사진 -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/room_photo"
+                android:src="@drawable/oneroom"
+                android:scaleType="centerCrop"/>
+            <!-- 오버레이 어둡게 처리 (중개 종료 시만 보임) -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/overlay_dark"
+                android:background="#80000000"
+                android:visibility="gone"/>
+            <!-- 중개 종료 배지 (이미지 위에 표시) -->
+            <TextView
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:id="@+id/closed_badge"
+                android:text="중개\n종료"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:background="@drawable/closed_badge"
+                android:visibility="gone"/>
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="오픈형 원룸"
+                    android:textSize="9sp"
+                    android:textColor="@color/black"
+                    android:id="@+id/structure"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="월세 300/35"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="@color/black"
+                android:id="@+id/rent"/>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="15㎡"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:id="@+id/size"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" · "
+                    android:textSize="12sp"
+                    android:textColor="@color/black"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2층"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"
+                    android:id="@+id/floor"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="성북구 안암동1가"
+                android:textSize="12sp"
+                android:textColor="@color/black"
+                android:id="@+id/address"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="신축/풀옵션/즉시입주/월세조율가능"
+                android:textSize="12sp"
+                android:id="@+id/etc_options"
+                android:textColor="@color/black"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btn_favorite"
+        android:layout_width="23dp"
+        android:layout_height="23dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:scaleType="fitCenter"
+        android:background="@android:color/transparent"
+        android:src="@drawable/ic_favorite"/>
+
+</RelativeLayout>

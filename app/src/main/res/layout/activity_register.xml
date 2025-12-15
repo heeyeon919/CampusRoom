@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:fadeScrollbars="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 상단 바 -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginTop="16dp"
+                android:src="@drawable/ic_close"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="회원가입"
+                android:layout_centerInParent="true"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- 학교 이메일 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="학교 이메일"
+            android:textSize="16sp"
+            android:textColor="#0084FF"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginLeft="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:paddingHorizontal="20dp">
+
+            <EditText
+                android:id="@+id/edtEmail"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@drawable/register_input_box"
+                android:hint="학교 이메일"
+                android:paddingHorizontal="20dp"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEmailCheck"
+                android:layout_width="90dp"
+                android:layout_height="55dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/register_btn_gray"
+                android:text="인증"
+                android:textColor="#555555"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <!-- 인증번호 입력 -->
+        <LinearLayout
+            android:id="@+id/layoutVerify"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:paddingHorizontal="20dp"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/edtVerifyCode"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@drawable/register_input_box"
+                android:hint="인증번호 입력"
+                android:paddingHorizontal="20dp"
+                android:textSize="14sp"
+                />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCheckCode"
+                android:layout_width="90dp"
+                android:layout_height="55dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/register_btn_gray"
+                android:text="확인"
+                android:textColor="#555555"
+                android:textSize="14sp"
+                />
+        </LinearLayout>
+
+        <!-- 아이디 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="아이디"
+            android:layout_marginTop="25dp"
+            android:layout_marginLeft="20dp"
+            android:textColor="#0084FF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:layout_marginTop="10dp">
+
+            <EditText
+                android:id="@+id/edtId"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@drawable/register_input_box"
+                android:hint="아이디"
+                android:paddingHorizontal="20dp"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnIdCheck"
+                android:layout_width="90dp"
+                android:layout_height="55dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/register_btn_gray"
+                android:text="중복확인"
+                android:textColor="#555555"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <!-- 비밀번호 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="비밀번호"
+            android:textSize="16sp"
+            android:textColor="#0084FF"
+            android:layout_marginTop="25dp"
+            android:layout_marginLeft="20dp"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/imgAlert"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/alert_icon"
+                android:adjustViewBounds="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="특수문자 1개를 반드시 추가해주세요. (형태 : 영문+숫자+특수문자)"
+                android:textSize="12sp"
+                android:textColor="#555555"
+                android:layout_marginLeft="6dp"/>
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/edtPw"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="@drawable/register_input_box"
+            android:hint="비밀번호"
+            android:paddingHorizontal="20dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:textSize="14sp"
+            android:inputType="textPassword"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:orientation="horizontal"
+            android:background="@drawable/register_input_box"
+            android:paddingHorizontal="20dp"
+            android:gravity="center_vertical"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp">
+
+            <EditText
+                android:id="@+id/edtPwConfirm"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:hint="비밀번호 확인"
+                android:textSize="14sp"
+                android:inputType="textPassword"/>
+
+            <ImageView
+                android:id="@+id/imgPwCheck"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginLeft="8dp"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="닉네임"
+            android:textSize="16sp"
+            android:textColor="#0084FF"
+            android:layout_marginTop="25dp"
+            android:layout_marginLeft="20dp"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/imgAlert1"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/alert_icon"
+                android:adjustViewBounds="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="캠퍼스룸에서 사용할 닉네임을 설정해주세요."
+                android:textSize="12sp"
+                android:textColor="#555555"
+                android:layout_marginLeft="6dp"/>
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/edtNickname"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="@drawable/register_input_box"
+            android:hint="닉네임"
+            android:paddingHorizontal="20dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:textSize="14sp" />
+
+
+        <!-- 가입하기 버튼 -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="150dp"
+            android:layout_marginHorizontal="20dp"
+            android:background="@drawable/register_btn_blue"
+            android:text="가입하기"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</ScrollView>

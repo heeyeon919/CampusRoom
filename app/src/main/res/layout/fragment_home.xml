@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:id="@+id/topSection"
+        android:layout_height="230dp"
+        android:background="@drawable/main_top_bg_gradient"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="25dp">
+
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- 로고 -->
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="160dp"
+                android:layout_height="40dp"
+                android:src="@drawable/logo_campusroom"
+                android:adjustViewBounds="true" />
+
+            <!-- 공간을 밀기 위한 weight -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- 알림 -->
+            <ImageView
+                android:id="@+id/btnAlarm"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/ic_alarm"
+                android:adjustViewBounds="true" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/topDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#FFFFFF"
+            android:alpha="0.5"
+            android:layout_below="@id/topBar"
+            android:layout_marginTop="8dp" />
+
+        <LinearLayout
+            android:id="@+id/searchArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_below="@id/topDivider"
+            android:layout_marginTop="15dp">
+
+            <!-- 안내 문구 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="방을 찾고 계신가요?"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:paddingBottom="12dp" />
+
+            <!-- 검색 박스 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/search_white_box"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp">
+
+                <EditText
+                    android:id="@+id/edtSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="검색 버튼을 눌러 원하는 조건의 방을 찾아보세요."
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <ImageView
+                    android:id="@+id/btnFilter"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_search" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/latestRoomSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:layout_below="@id/topSection">
+
+        <!-- 제목 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_new" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="최신 매물"
+                android:textColor="#0084FF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- RecyclerView (매물 리스트) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerLatestRooms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp" />
+    </LinearLayout>
+
+</RelativeLayout>

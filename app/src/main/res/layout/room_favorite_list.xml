@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="18sp"
+        android:text="찜"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:id="@+id/interested_room"
+        android:textColor="@color/white"
+        android:background="#0084FF"/>
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:orientation="horizontal"
+        android:background="#CCCC">
+
+        <!-- 체크박스(중개 종료 숨기기) -->
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/hide_checkbox"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="중개 종료 숨기기"
+            android:textSize="15sp"
+            android:id="@+id/hide_option"/>
+
+    </LinearLayout>
+
+    <!-- 리사이클러뷰 사용-->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_height="match_parent"
+        android:layout_width="match_parent"
+        tools:listitem="@layout/room_item">
+    </androidx.recyclerview.widget.RecyclerView>
+
+</LinearLayout>

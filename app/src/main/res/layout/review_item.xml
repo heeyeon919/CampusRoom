@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="8dp"
+    android:background="#FFFFFF">
+
+    <!-- 1. 방 정보(클릭 시 해당 방 게시물로 이동 -->
+    <LinearLayout
+        android:id="@+id/room_info_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp"
+        android:background="#FAFAFA"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:elevation="4dp">
+
+        <!-- ... 방 사진, 가격, 주소 -->
+        <ImageView
+            android:id="@+id/room_img"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/oneroom"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+            <!-- 가격 -->
+            <TextView
+                android:id="@+id/room_rent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="월세 300/35"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="@color/black"/>
+            <!-- 주소 -->
+            <TextView
+                android:id="@+id/room_address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="성북구 안암동1가"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. 후기 내용 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <!-- 2-1. 프로필 이미지 (받은 후기일 때만 보임) -->
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:id="@+id/reviewer_profile"
+                android:scaleType="centerCrop"
+                android:src="@drawable/profile_img"
+                tools:visibility="visible"/>
+
+            <!-- 닉네임 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp"
+                android:gravity="center_vertical">
+
+                <!-- 작성자 닉네임 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/reviewer_nickname"
+                    android:text="시온"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    tools:visibility="visible"/>
+
+                <!-- 누구에게 썼는지 표시(내가 작성한 후기일 때) -->
+                <TextView
+                    android:id="@+id/my_review_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="수룡이님에게 남긴 후기"
+                    android:textSize="16sp"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:visibility="gone"/>
+
+            </LinearLayout>
+
+            <!-- 작성 날짜-->
+            <TextView
+                android:id="@+id/review_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#888888"
+                tools:text="2025.12.09"/>
+        </LinearLayout>
+
+        <!-- 별점 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical">
+            <RatingBar
+                android:id="@+id/rating_bar_review"
+                style="@style/Widget.AppCompat.RatingBar.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.5"
+                android:isIndicator="true"
+                android:rating="4.0"
+                android:progressTint="#0084FF"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4.0"
+                android:textSize="14sp"
+                android:id="@+id/tv_rating"
+                android:paddingStart="8dp"/>
+        </LinearLayout>
+
+        <!-- 리뷰 내용 -->
+        <TextView
+            android:id="@+id/review_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            tools:text="거래 감사합니다. 설명도 잘해주시고 친절하세요 "
+            android:paddingTop="8dp"/>
+
+    </LinearLayout>
+</LinearLayout>
